@@ -47,3 +47,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+
+## Dependency overrides
+
+`overrides.svgo` in `package.json` moves SVGO 4.1.0 (pulled in by Astro) to `css-select` 7 and `css-what` 8.1, because the versions SVGO declares have open advisories and no fixed SVGO release exists yet. Remove the override once Astro depends on an SVGO that requires these versions or newer (check with `npm view svgo@latest dependencies`).
+
+The override changes SVGO behaviour on some `<style>` selectors that used to fail inside `css-select` 6. One case needs care: with `inlineStyles`, a rule such as `rect:not(:hover)` is now inlined as a static style. This project's build does not run SVGO today.
